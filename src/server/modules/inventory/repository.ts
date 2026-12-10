@@ -15,6 +15,7 @@ export interface InventoryRepository {
     componentType: ComponentType
   ): Promise<BloodInventoryRecord | null>;
   listByBloodBank(bloodBankId: string): Promise<BloodInventoryRecord[]>;
+  listAll(filters?: { bloodGroup?: BloodGroup; componentType?: ComponentType }): Promise<BloodInventoryRecord[]>;
   createOrUpdate(item: NewBloodInventoryRecord): Promise<BloodInventoryRecord>;
   reserve(
     inventoryId: string,
@@ -57,6 +58,20 @@ export class D1InventoryRepository implements InventoryRepository {
       .from(schema.bloodInventory)
       .where(eq(schema.bloodInventory.bloodBankId, bloodBankId))
       .all();
+  }
+
+  async listAll(filters?: { bloodGroup?: BloodGroup; componentType?: ComponentType }): Promise<BloodInventoryRecord[]> {
+    const conditions = [];
+    if (filters?.bloodGroup) {
+      conditions.push(eq(schema.bloodInventory.bloodGroup, filters.bloodGroup));
+    }
+    if (filters?.componentType) {
+      conditions.push(eq(schema.bloodInventory.componentType, filters.componentType));
+    }
+    if (conditions.length > 0) {
+      return this.db.select().from(schema.bloodInventory).where(and(...conditions)).all();
+    }
+    return this.db.select().from(schema.bloodInventory).all();
   }
 
   async createOrUpdate(item: NewBloodInventoryRecord): Promise<BloodInventoryRecord> {
@@ -193,6 +208,17 @@ export class InMemoryInventoryRepository implements InventoryRepository {
 
   async listByBloodBank(bloodBankId: string): Promise<BloodInventoryRecord[]> {
     return Array.from(this.inventory.values()).filter(item => item.bloodBankId === bloodBankId);
+  }
+
+  async listAll(filters?: { bloodGroup?: BloodGroup; componentType?: ComponentType }): Promise<BloodInventoryRecord[]> {
+    let list = Array.from(this.inventory.values());
+    if (filters?.bloodGroup) {
+      list = list.filter(item => item.bloodGroup === filters.bloodGroup);
+    }
+    if (filters?.componentType) {
+      list = list.filter(item => item.componentType === filters.componentType);
+    }
+    return list;
   }
 
   async createOrUpdate(item: NewBloodInventoryRecord): Promise<BloodInventoryRecord> {

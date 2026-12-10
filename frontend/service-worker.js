@@ -1,4 +1,4 @@
-const CACHE_NAME = 'blood-emergency-v1';
+const CACHE_NAME = 'blood-emergency-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -7,7 +7,8 @@ const STATIC_ASSETS = [
   '/js/api.js',
   '/js/auth.js',
   '/js/location.js',
-  '/js/app.js'
+  '/js/app.js',
+  '/js/admin.js'
 ];
 
 self.addEventListener('install', (event) => {

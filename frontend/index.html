@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Blood Emergency Matching PWA</title>
-  <meta name="description" content="Location-aware emergency blood coordination and matching platform on Cloudflare Workers and D1" />
+  <title>LifeStream • Blood Emergency Coordination PWA</title>
+  <meta name="description" content="Location-aware emergency blood matching, live blood bank inventory lookup, and verified hospital dispatch platform." />
   <meta name="theme-color" content="#dc2626" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩸</text></svg>" />
@@ -12,25 +12,45 @@
 </head>
 <body>
 
+  <!-- Floating Toast Notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
   <!-- Header -->
   <header>
     <div class="header-container">
-      <a href="/" class="logo">
-        <span style="font-size: 1.5rem;">🩸</span>
-        <span>Blood Emergency PWA</span>
-      </a>
-      <div class="user-status" id="userStatus">
+      <div class="brand-section">
+        <a href="/" class="logo" id="homeLogoBtn">
+          <span class="logo-icon">🩸</span>
+          <span>LifeStream</span>
+        </a>
+        <nav class="nav-links" id="primaryNav">
+          <button class="nav-item-btn active" data-nav="lookup">🔍 Blood Lookup</button>
+          <button class="nav-item-btn" data-nav="emergency">🩸 Need Blood</button>
+          <button class="nav-item-btn" data-nav="centers">🏥 Centers</button>
+          <button class="nav-item-btn" data-nav="donors">🤝 Donors</button>
+        </nav>
+      </div>
+
+      <div class="header-actions" id="userStatus">
         <button class="btn btn-secondary btn-sm" id="installBtn" style="display:none;">📲 Install App</button>
       </div>
     </div>
   </header>
 
-  <!-- Main View -->
+  <!-- Main View Content Area -->
   <main class="container" id="mainContent">
     <div style="text-align:center; padding: 60px 20px;">
-      <p style="font-size:1.2rem; color:var(--text-muted);">Initializing emergency coordination platform...</p>
+      <p style="font-size:1.15rem; color:var(--text-muted);">Initializing LifeStream Emergency Blood Platform...</p>
     </div>
   </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p><strong>LifeStream Emergency Blood Coordination Network</strong> • Powered by Cloudflare Workers & D1</p>
+      <p style="font-size: 0.8rem;">🔒 Strict 6-Month Donor Cooldown Enforced • Verified Hospital Inventory First • 24/7 Rapid Emergency Dispatch</p>
+    </div>
+  </footer>
 
   <script type="module" src="/js/app.js"></script>
 </body>

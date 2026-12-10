@@ -1,5 +1,7 @@
 // Web Crypto API implementations for PBKDF2 hashing and HMAC-SHA256 JWT
 
+export const DEFAULT_SESSION_SECRET = 'blood-emergency-default-secret-32-chars-long';
+
 export async function generateSalt(): Promise<string> {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);

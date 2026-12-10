@@ -159,4 +159,9 @@ wrangler secret put EMAIL_API_KEY
 npm run worker:deploy
 ```
 
+### 5. Automated CI/CD via GitHub Actions
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which automatically runs TypeScript checks and Vitest tests on every push and deploys to Cloudflare Workers when the following GitHub repository secrets are configured:
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+
 Your Blood Emergency Matching PWA will now be live on Cloudflare Workers and served globally across Cloudflare edge data centers.

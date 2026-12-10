@@ -12,6 +12,23 @@ export function donorRouter(
 ) {
   const router = new Hono<{ Variables: { user?: JwtPayload } }>();
 
+  // Public aggregate donor statistics (Zero PII - safe for public metrics)
+  router.get('/public-summary', async (c) => {
+    const donors = await donorRepo.listAll();
+    const totalDonors = donors.length;
+    const availableDonors = donors.filter(d => d.isAvailable).length;
+    const byBloodGroup: Record<string, number> = {};
+    for (const d of donors) {
+      const bg = d.bloodGroup;
+      byBloodGroup[bg] = (byBloodGroup[bg] || 0) + 1;
+    }
+    return c.json({
+      totalDonors,
+      availableDonors,
+      byBloodGroup,
+    });
+  });
+
   // Get current donor profile & eligibility info
   router.get('/me', async (c) => {
     const user = c.get('user');

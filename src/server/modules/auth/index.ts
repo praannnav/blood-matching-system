@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { UserRepository } from './repository';
 import { DonorRepository } from '../donors/repository';
 import { RegisterUserSchema, LoginUserSchema } from '../../../shared/schemas/auth';
-import { generateSalt, hashPassword, verifyPassword, signJwt, verifyJwt, JwtPayload } from '../../utils/crypto';
+import { generateSalt, hashPassword, verifyPassword, signJwt, verifyJwt, JwtPayload, DEFAULT_SESSION_SECRET } from '../../utils/crypto';
 
 export async function resolveAuthSession(token: string | undefined, secret?: string): Promise<JwtPayload | null> {
   if (!token || !secret) return null;
@@ -19,7 +19,7 @@ export function authRouter(
   }>();
 
   const getSecret = (env?: unknown) =>
-    typeof sessionSecret === 'function' ? sessionSecret(env) : (sessionSecret || 'default-secret-at-least-32-chars-for-blood-emergency');
+    typeof sessionSecret === 'function' ? sessionSecret(env) : (sessionSecret || DEFAULT_SESSION_SECRET);
 
   // Register
   router.post('/register', async (c) => {
@@ -73,7 +73,7 @@ export function authRouter(
       });
     }
 
-    const secret = getSecret(c.env) || 'default-secret-at-least-32-chars-for-blood-emergency';
+    const secret = getSecret(c.env) || DEFAULT_SESSION_SECRET;
     const token = await signJwt({ id: newUser.id, email: newUser.email, role: newUser.role }, secret);
 
     return c.json({
@@ -109,7 +109,7 @@ export function authRouter(
       return c.json({ error: 'Account is deactivated' }, 403);
     }
 
-    const secret = getSecret(c.env) || 'default-secret-at-least-32-chars-for-blood-emergency';
+    const secret = getSecret(c.env) || DEFAULT_SESSION_SECRET;
     const token = await signJwt({ id: user.id, email: user.email, role: user.role }, secret);
 
     return c.json({

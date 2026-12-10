@@ -4,11 +4,13 @@ compatibility_date = "2024-04-05"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+account_id = "be708b10c697b3cd5727760be231f05d"
+
 [site]
 bucket = "./frontend"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "blood_emergency_db"
-database_id = "blood-emergency-d1-placeholder"
+database_id = "0d47013f-3ce7-4ed6-be83-944a000fbeaa"
 migrations_dir = "migrations"

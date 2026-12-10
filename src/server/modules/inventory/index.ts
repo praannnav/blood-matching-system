@@ -1,18 +1,23 @@
 import { Hono } from 'hono';
 import { InventoryRepository } from './repository';
 import { UpdateInventorySchema } from '../../../shared/schemas/inventory';
+import { BloodGroup, ComponentType } from '../../../shared/schemas/request';
 import { JwtPayload } from '../../utils/crypto';
 
 export function inventoryRouter(inventoryRepo: InventoryRepository) {
   const router = new Hono<{ Variables: { user?: JwtPayload } }>();
 
-  // List stock for a blood bank
+  // List stock for a blood bank or across all banks with optional filters
   router.get('/', async (c) => {
     const bloodBankId = c.req.query('bloodBankId');
-    if (!bloodBankId) {
-      return c.json({ error: 'bloodBankId query parameter is required' }, 400);
+    const bloodGroup = c.req.query('bloodGroup') as BloodGroup | undefined;
+    const componentType = c.req.query('componentType') as ComponentType | undefined;
+
+    if (bloodBankId) {
+      const items = await inventoryRepo.listByBloodBank(bloodBankId);
+      return c.json(items);
     }
-    const items = await inventoryRepo.listByBloodBank(bloodBankId);
+    const items = await inventoryRepo.listAll({ bloodGroup, componentType });
     return c.json(items);
   });
 

@@ -28,7 +28,7 @@ import { donationRouter } from '../server/modules/donations';
 import { notificationRouter } from '../server/modules/notifications';
 import { adminRouter } from '../server/modules/admin';
 import { NotificationService } from '../server/modules/notifications/service';
-import { JwtPayload } from '../server/utils/crypto';
+import { JwtPayload, DEFAULT_SESSION_SECRET } from '../server/utils/crypto';
 
 import { healthRouter } from '../server/modules/health';
 
@@ -63,7 +63,7 @@ app.use('/api/*', async (c, next) => {
 // Auth Session Resolution Middleware
 app.use('/api/*', async (c, next) => {
   const token = c.req.header('Authorization')?.replace(/^Bearer\s+/i, '');
-  const secret = c.env?.SESSION_SECRET || 'blood-emergency-default-secret-32-chars-long';
+  const secret = c.env?.SESSION_SECRET || DEFAULT_SESSION_SECRET;
   const session = await resolveAuthSession(token, secret);
   if (session) {
     c.set('user', session);
@@ -106,7 +106,9 @@ app.route(
     requestRepoProxy,
     donationRepoProxy,
     hospitalRepoProxy,
-    bloodBankRepoProxy
+    bloodBankRepoProxy,
+    matchRepoProxy,
+    inventoryRepoProxy
   )
 );
 

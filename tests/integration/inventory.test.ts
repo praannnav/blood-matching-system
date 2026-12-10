@@ -96,4 +96,27 @@ describe('Inventory & Shortage Logic Integration', () => {
     expect(inv?.totalUnits).toBe(2); // 4 - 2 = 2
     expect(inv?.reservedUnits).toBe(0); // 2 - 2 = 0
   });
+
+  it('Supports listAll querying across all blood banks with optional filters', async () => {
+    await inventoryRepo.createOrUpdate({
+      id: 'inv-2',
+      bloodBankId: 'bank-2',
+      bloodGroup: 'A+',
+      componentType: 'PLATELETS',
+      totalUnits: 10,
+      reservedUnits: 1,
+      lastUpdated: new Date(),
+    });
+
+    const all = await inventoryRepo.listAll();
+    expect(all.length).toBe(2);
+
+    const filteredGroup = await inventoryRepo.listAll({ bloodGroup: 'A+' });
+    expect(filteredGroup.length).toBe(1);
+    expect(filteredGroup[0].bloodGroup).toBe('A+');
+
+    const filteredComponent = await inventoryRepo.listAll({ componentType: 'WHOLE_BLOOD' });
+    expect(filteredComponent.length).toBe(1);
+    expect(filteredComponent[0].id).toBe('inv-1');
+  });
 });
